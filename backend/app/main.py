@@ -33,6 +33,7 @@ from app.routers import (
     public_config,
     public_content,
     public_seo,
+    public_whatsapp,
 )
 
 # repo_root/backend/app/main.py -> repo_root
@@ -142,6 +143,7 @@ def create_app() -> FastAPI:
     app.include_router(public_seo.router)  # /robots.txt, /sitemap.xml — before the SPA catch-all
     app.include_router(public_booking.router)
     app.include_router(public_chat.router)
+    app.include_router(public_whatsapp.router)
 
     app.mount("/uploads", StaticFiles(directory=str(settings.UPLOADS_DIR)), name="uploads")
 

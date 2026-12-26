@@ -35,6 +35,7 @@ const CATEGORY_LABELS = {
   booking: "Appointments",
   chat: "Chat / AI assistant",
   notifications: "Notifications",
+  whatsapp_booking: "WhatsApp booking",
   templates: "Message templates",
   copy: "On-screen text",
   calendar_sync: "Calendar Sync",
