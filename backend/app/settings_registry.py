@@ -705,6 +705,23 @@ _DEFS: list[SettingDef] = [
                           "of any one source can reach the model, so a huge or adversarial upload can't crowd "
                           "out the assistant's actual instructions.",
                validator=_int_range(5, 500)),
+    # whatsapp_booking - the appointment Flow inside WhatsApp (app/whatsapp/).
+    SettingDef("whatsapp_booking.enabled", "whatsapp_booking", "Enable booking in WhatsApp", SettingType.BOOL, False,
+               help_text="Customers send BOOK (or \u062d\u062c\u0632) to get the booking form."),
+    SettingDef("whatsapp_booking.phone_number_id", "whatsapp_booking", "Phone number ID", SettingType.STRING, ""),
+    SettingDef("whatsapp_booking.waba_id", "whatsapp_booking", "WhatsApp Business Account ID", SettingType.STRING, ""),
+    SettingDef("whatsapp_booking.access_token", "whatsapp_booking", "Access token", SettingType.STRING, "",
+               secret=True, help_text="A long-lived system user token."),
+    SettingDef("whatsapp_booking.app_secret", "whatsapp_booking", "Meta app secret", SettingType.STRING, "",
+               secret=True, help_text="Used to check that requests really come from Meta."),
+    SettingDef("whatsapp_booking.verify_token", "whatsapp_booking", "Webhook verify token", SettingType.STRING, "",
+               secret=True, help_text="Any long random text you choose."),
+    SettingDef("whatsapp_booking.flow_id", "whatsapp_booking", "Flow ID", SettingType.STRING, "",
+               help_text="Filled in by the setup script."),
+    SettingDef("whatsapp_booking.private_key", "whatsapp_booking", "Flow private key", SettingType.STRING, "",
+               secret=True, help_text="Filled in by the setup script. Leave as it is."),
+    SettingDef("whatsapp_booking.draft_mode", "whatsapp_booking", "Send the unpublished (draft) Flow",
+               SettingType.BOOL, True, help_text="For testing. Switched off when the Flow is published."),
 ]
 
 for _d in _DEFS:
